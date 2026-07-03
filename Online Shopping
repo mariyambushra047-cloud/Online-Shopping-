@@ -1,0 +1,205 @@
+from abc import ABC, abstractmethod
+from datetime import datetime, timedelta
+
+class Customer(ABC):
+
+    @abstractmethod
+    def display(self):
+        pass
+
+
+class Password(Customer):
+
+    def __init__(self, password):
+        self.__password = password
+
+    def get_password(self):
+        return self.__password
+
+    def display(self):
+        print("Password :", "*" * len(self.get_password()))
+        print("Login Successfully")
+
+
+class CustomerDetails(Password):
+
+    def __init__(self, password, name, email, phno, product,
+                 price, quantity, payment, address):
+
+        super().__init__(password)
+
+        self.name = name
+        self.email = email
+        self.phno = phno
+        self.product = product
+        self.price = price
+        self.quantity = quantity
+        self.payment = payment
+        self.address = address
+
+    def display(self):
+
+        super().display()
+
+        total = self.price * self.quantity
+
+        order_date = datetime.now()
+        delivery_date = order_date + timedelta(days=5)
+
+        print("\n--------- CUSTOMER DETAILS ---------")
+        print("Name :", self.name)
+        print("Email :", self.email)
+        print("Phone No :", self.phno)
+        print("Address :", self.address)
+
+        print("\n--------- PRODUCT DETAILS ----------")
+        print("Product :", self.product)
+        print("Price :", self.price)
+        print("Quantity :", self.quantity)
+        print("Total Amount :", total)
+
+        print("\nPayment :", self.payment)
+
+        print("Order Date :", order_date.strftime("%d-%m-%Y"))
+        print("Expected Delivery Date :", delivery_date.strftime("%d-%m-%Y"))
+
+        if total >= 500:
+            print("Delivery : Free Delivery")
+        else:
+            print("Delivery Charge : Rs.50")
+
+        print("Return Policy : Return within 7 Days")
+        print("Order Confirmed Successfully")
+        print("Thank You For Shopping!")
+
+
+# Polymorphism
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self):
+        pass
+
+
+class UPI(Payment):
+
+    def pay(self):
+        print("UPI Payment Successful")
+
+
+class Card(Payment):
+
+    def pay(self):
+        print("Card Payment Successful")
+
+
+class COD(Payment):
+
+    def pay(self):
+        print("Cash On Delivery Selected")
+
+
+print("========== ONLINE SHOPPING SYSTEM ==========")
+print("1. Admin")
+print("2. User")
+print("3. Exit")
+
+main = int(input("Enter Choice : "))
+
+if main == 1:
+
+    print("\nLogin Successfully")
+
+    print("\n------ ADMIN PANEL ------")
+    print("1. Add Product")
+    print("2. Update Product")
+    print("3. Delete Product")
+    print("4. View Products")
+
+    admin = int(input("Enter Choice : "))
+
+    if admin == 1:
+        pname = input("Enter Product Name : ")
+        pprice = int(input("Enter Product Price : "))
+        print("Product Added Successfully")
+
+    elif admin == 2:
+        print("Product Updated Successfully")
+
+    elif admin == 3:
+        print("Product Deleted Successfully")
+
+    elif admin == 4:
+        print("Product List Displayed")
+
+    else:
+        print("Invalid Choice")
+
+elif main == 2:
+
+    n = int(input("Enter Number of Customers : "))
+
+    cdetails = []
+
+    for i in range(n):
+
+        password = input("Enter Password : ")
+        name = input("Enter Name : ")
+        email = input("Enter Email : ")
+        phno = input("Enter Phone Number : ")
+
+        product = input("Enter Product : ")
+        price = int(input("Enter Price : "))
+        quantity = int(input("Enter Quantity : "))
+
+        address = input("Enter Address : ")
+
+        print("\nChoose Payment Method")
+        print("1. UPI")
+        print("2. Card")
+        print("3. Cash On Delivery")
+
+        choice = int(input("Enter Choice : "))
+
+        if choice == 1:
+            payment = "UPI"
+        elif choice == 2:
+            payment = "Card"
+        else:
+            payment = "Cash On Delivery"
+
+        cdetails.append(
+            CustomerDetails(
+                password,
+                name,
+                email,
+                phno,
+                product,
+                price,
+                quantity,
+                payment,
+                address
+            )
+        )
+
+    print("\n=========== ORDER DETAILS ===========")
+
+    for i in cdetails:
+
+        i.display()
+
+        if i.payment == "UPI":
+            UPI().pay()
+        elif i.payment == "Card":
+            Card().pay()
+        else:
+            COD().pay()
+
+        print("-----------------------------------")
+
+elif main == 3:
+    print("Thank You")
+
+else:
+    print("Invalid Choice")
